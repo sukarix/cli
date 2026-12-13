@@ -316,7 +316,7 @@ run_migrations() {
 # Generate code quality metrics
 #
 generate_metrics() {
-  vendor/bin/phpmetrics --report-html="$BASEDIR/../public/metrics" "$BASEDIR/../app/src/"
+  (cd "$APP_DIR" && vendor/bin/phpmetrics --report-html=public/metrics app/src/)
 }
 
 #
@@ -458,7 +458,7 @@ run() {
     fi
 
     if [ "$1" = "--metrics" -o "$1" = "-metrics" -o "$1" = "-me" ]; then
-      generate_metrics
+      generate_metrics || return $?
       shift
       continue
     fi
